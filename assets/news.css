@@ -94,3 +94,21 @@ html[data-fabor-featured-news="off"] .home-news{display:none}
 html[lang=en] .compact-contact .contact-primary,html[lang=en] .compact-channel{font-size:13px}
 @media(max-width:359px){html[lang=en] .compact-contact .contact-primary,html[lang=en] .compact-channel{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.inquiry-form[aria-busy="true"] .inquiry-submit>span:last-child{animation:none}}
+
+/* Lighter mobile contact controls; desktop proportions remain unchanged. */
+@media(max-width:699px){
+ .opening .compact-contact{max-width:320px;gap:12px;margin-top:24px}
+ .opening .opening-title{margin-bottom:28px}
+ .compact-contact .contact-primary{min-height:44px;padding:9px 12px;font-size:13px}
+ .compact-channel{min-height:44px;font-size:13px;gap:6px}
+ .footer-contact .contact-primary{min-height:44px;padding:10px 16px;font-size:14px}
+ .footer-contact .contact-actions{gap:16px 20px}
+ .contact-channel{min-height:52px;padding:8px 0 10px;gap:4px}
+ .contact-channel-name{font-size:13px}
+ .mobile-contact-dock{padding:6px 16px calc(6px + env(safe-area-inset-bottom));gap:10px}
+ .mobile-contact-dock>a,.mobile-contact-dock>button{font-size:12px;gap:6px}
+}
+@media(max-width:359px){
+ .opening .compact-contact{gap:9px}
+ .compact-contact .contact-primary{padding-inline:10px}
+}

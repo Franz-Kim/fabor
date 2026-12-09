@@ -6,18 +6,10 @@
   const footer = document.querySelector('.footer');
   const mobile = matchMedia('(max-width:699px)');
   let footerVisible = false;
-  function eventEnabled() {
-    const event = window.FABOR_INQUIRY?.event || {};
-    if (!event.enabled) return false;
-    const now = Date.now();
-    const start = event.startAt ? Date.parse(event.startAt) : -Infinity;
-    const end = event.endAt ? Date.parse(event.endAt) : Infinity;
-    return now >= start && now < end;
-  }
   function updateDock() {
     if (!dock) return;
     const passed = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 160;
-    dock.hidden = !mobile.matches || !eventEnabled() || !passed || footerVisible || !!document.querySelector('dialog[open]');
+    dock.hidden = !mobile.matches || window.FABOR_INQUIRY?.mobileDockEnabled === false || !passed || footerVisible || !!document.querySelector('dialog[open]');
   }
   if (dock) {
     const observer = new IntersectionObserver(entries => {
@@ -40,7 +32,6 @@
       dialogs.observe(dialog, {attributes:true, attributeFilter:['open']});
       dialog.addEventListener('close', updateDock);
     });
-    setInterval(updateDock, 60000);
     updateDock();
   }
 

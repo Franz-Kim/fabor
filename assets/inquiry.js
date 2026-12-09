@@ -24,7 +24,6 @@
     failed:'We could not confirm receipt.', failedBody:'Your message is still here. Copy the details below and email them to FABOR, or try again.',
     copyAll:'Copy all enquiry details', copyEmail:'Copy email address', copied:'Enquiry details copied.', emailCopied:'Email address copied.', copyFailed:'Copy was unavailable. Select and copy the text below.',
     edit:'Edit enquiry', retry:'Try again', new:'Write another enquiry', finish:'Close', reference:'Reference',
-    eventText:'Feel free to enquire about our works and collaborations.', eventButton:'Leave an enquiry', dismiss:'Hide event enquiry bar',
     transport:'Enquiry delivery', copyLabel:'Your complete enquiry', privacyVersion:'Consent version',
     unspecified:'Not specified', previewFailure:'Previewing the failure state. No submission has been attempted.'
   } : {
@@ -49,7 +48,6 @@
     failed:'접수 여부를 확인하지 못했습니다.', failedBody:'작성하신 내용은 그대로 남아 있습니다. 아래 내용을 복사해 이메일로 보내주시거나 다시 시도해 주세요.',
     copyAll:'문의 내용 전체 복사', copyEmail:'이메일 주소 복사', copied:'문의 내용이 복사되었습니다.', emailCopied:'이메일 주소가 복사되었습니다.', copyFailed:'자동으로 복사하지 못했습니다. 아래 내용을 선택해 직접 복사해 주세요.',
     edit:'내용 수정', retry:'다시 시도', new:'새 문의 작성', finish:'닫기', reference:'접수번호',
-    eventText:'작품과 협업에 대해 편하게 문의해 주세요.', eventButton:'문의 남기기', dismiss:'행사 문의 안내 닫기',
     transport:'문의 전송', copyLabel:'작성한 문의 전체 내용', privacyVersion:'동의 문안 버전',
     unspecified:'미선택', previewFailure:'전송 실패 화면 미리보기입니다. 실제 전송은 시도하지 않았습니다.'
   };
@@ -97,11 +95,7 @@
   const error = dialog.querySelector('.inquiry-error');
   const submit = form.querySelector('[type=submit]');
   const toast = dialog.querySelector('[role=status]');
-  const eventBar = document.createElement('aside');
-  eventBar.className='inquiry-event'; eventBar.hidden=true;
-  eventBar.innerHTML=`<div class="inquiry-event-inner"><p class="inquiry-event-copy">${t.eventText}</p><button class="inquiry-event-button" type="button" data-inquiry-open="event" aria-haspopup="dialog" aria-controls="inquiry-modal"><span>${t.eventButton}</span><span aria-hidden="true">+</span></button><button class="inquiry-event-dismiss" type="button" aria-label="${t.dismiss}">×</button></div>`;
-  document.body.append(eventBar);
-  let opener, scrollPosition=0, previousBodyTop='', pending=null, lastAttempt=null, openedAt=Date.now(), entry='contact', eventDismissed=false, toastTimer;
+  let opener, scrollPosition=0, previousBodyTop='', pending=null, lastAttempt=null, openedAt=Date.now(), entry='contact', toastTimer;
   const uuid = () => window.crypto?.randomUUID ? crypto.randomUUID() : 'req-'+Date.now().toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('-');
   function eventActive() {
     if (isPreview && eventOverride !== null) return eventOverride;
@@ -110,14 +104,6 @@
     const start=e.startAt ? Date.parse(e.startAt) : -Infinity, end=e.endAt ? Date.parse(e.endAt) : Infinity;
     return !Number.isNaN(start) && !Number.isNaN(end) && now>=start && now<end;
   }
-  function updateEvent() {
-    const show=eventActive() && !eventDismissed && !document.querySelector('.mobile-contact-dock');
-    eventBar.hidden=!show;
-    document.body.classList.toggle('inquiry-event-active',show);
-  }
-  updateEvent();
-  setInterval(updateEvent,60000);
-  eventBar.querySelector('.inquiry-event-dismiss').addEventListener('click',()=>{eventDismissed=true;updateEvent();});
   function open(button) {
     if (dialog.open || document.querySelector('dialog[open]'))return;
     opener=button; entry=button.dataset.inquiryOpen || 'contact'; scrollPosition=window.scrollY;
@@ -246,7 +232,7 @@
   window.addEventListener('message',event=>{
     if(isPreview && event.source===window.parent && event.source!==window && (event.origin===location.origin || location.protocol==='file:')){
       const d=event.data;if(d?.type==='fabor-review'){
-        if(typeof d.event==='boolean'){eventOverride=d.event;eventDismissed=false;updateEvent();}
+        if(typeof d.event==='boolean')eventOverride=d.event;
         if(['success','failure'].includes(d.result))previewResult=d.result;
         if(d.open)open(document.querySelector('[data-inquiry-open]'));
       }
