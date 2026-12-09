@@ -111,7 +111,7 @@
     return !Number.isNaN(start) && !Number.isNaN(end) && now>=start && now<end;
   }
   function updateEvent() {
-    const show=eventActive() && !eventDismissed;
+    const show=eventActive() && !eventDismissed && !document.querySelector('.mobile-contact-dock');
     eventBar.hidden=!show;
     document.body.classList.toggle('inquiry-event-active',show);
   }

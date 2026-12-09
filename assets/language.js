@@ -48,7 +48,7 @@
         const target = new URL(link.href);
         if (target.origin !== root.origin || !target.pathname.startsWith(root.pathname)) return;
         const relative = target.pathname.slice(root.pathname.length);
-        if (!/^(?:en\/)?(?:index\.html|404\.html|works\/[^/]+\.html)$/.test(relative)) return;
+        if (!/^(?:en\/)?(?:index\.html|404\.html|(?:news|works)\/[^/]+\.html)$/.test(relative)) return;
         target.searchParams.set('lang', preference);
         link.href = target.href;
       });
